@@ -1,0 +1,33 @@
+# For reference: https://supabase.com/docs/guides/local-development/cli/config
+# The name of the project
+name = "bodycheck"
+region = "us-east-1"
+
+# OPTIONAL FIELDS
+# The database password
+[db]
+port = 54322
+major_version = 15
+
+# Enable the Supabase platform integrations with your local development
+[studio]
+enabled = true
+host = "localhost"
+port = 54323
+
+# Email testing server
+[inbucket]
+enabled = true
+host = "localhost"
+port = 54324
+secure_port = 54325
+
+# Authentification settings
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+callback_url = "http://localhost:3000/auth/callback"
+confirmation = true
+email_change = true
+password_min_length = 6
+hash_method = "bcrypt"

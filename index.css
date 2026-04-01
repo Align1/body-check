@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8FBFE;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+  }
+  
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/80 dark:bg-slate-900/80;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-[#ff6b6b] to-[#ff8c42] text-white rounded-full font-[Nunito] font-extrabold shadow-lg shadow-red-400/30 
+           hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-400/40 active:translate-y-0 transition-all;
+  }
+  
+  .btn-secondary {
+    @apply bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-full font-black 
+           border border-gray-100 dark:border-slate-700 shadow-sm
+           hover:shadow-lg active:scale-95 transition-all;
+  }
+  
+  .input-field {
+    @apply bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-[28px] 
+           text-gray-900 dark:text-white font-black focus:border-[#1AC0E6]/30 outline-none transition-all shadow-sm
+           placeholder:text-gray-300 dark:placeholder:text-gray-700;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#1AC0E6] to-[#0D9488] bg-clip-text text-transparent;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest backdrop-blur-sm;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-duration: 0.5s;
+    animation-fill-mode: both;
+  }
+  
+  .fade-in {
+    animation-name: fadeIn;
+  }
+  
+  .slide-in-from-bottom-4 {
+    animation-name: slideInFromBottom;
+  }
+  
+  .slide-in-from-right-4 {
+    animation-name: slideInFromRight;
+  }
+  
+  .slide-in-from-bottom-2 {
+    animation-name: slideInFromBottomSmall;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromBottomSmall {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Number input styling */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Focus ring styling - Enhanced for accessibility */
+*:focus-visible {
+  outline: 3px solid #1AC0E6;
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1AC0E6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(26, 192, 230, 0.2);
+}
+
+/* Prevent text selection on UI elements */
+button,
+nav,
+[role="button"] {
+  user-select: none;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-effect {
+    background-color: white;
+    border: 2px solid black;
+  }
+  
+  .dark .glass-effect {
+    background-color: black;
+    border: 2px solid white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Improved touch targets for mobile */
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

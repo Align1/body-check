@@ -1,0 +1,5 @@
+{
+  "name": "bodycheck",
+  "description": "A comprehensive BMI tracking and health guidance application that helps users monitor their physical health, interpret BMI trends, and receive AI-powered wellness tips.",
+  "requestFramePermissions": []
+}
